@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Music Collection</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23007D69'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <h1><a href="./">Music Collection</a></h1>
+      <p class="nav-subtitle" id="total">Loading…</p>
+    </div>
+    <nav class="nav-menu" id="types" aria-label="Type of media"></nav>
+  </div>
+</header>
+
+<main>
+  <search class="band">
+    <div class="inner">
+      <label for="q" class="search-label">Search</label>
+      <input id="q" type="search" placeholder="Album, artist or song" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="filters">
+        <label>Genre <select id="genre"><option value="">All</option></select></label>
+        <label><input type="checkbox" id="signed"> Signed only</label>
+        <label class="sort-mobile">Sort <select id="sort"></select></label>
+      </div>
+    </div>
+  </search>
+
+  <section class="inner results">
+    <p id="count" role="status"></p>
+    <table id="table">
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="more" aria-hidden="true"></div>
+  </section>
+</main>
+
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+<script src="app.js"></script>
+</body>
+</html>

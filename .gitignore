@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+# Original CDpedia/DVDpedia exports: large, and contain private paths
+/BluRays/
+/CDs/
+/DVDs/
+/LiveCDs/
+/Plex Videos/
+# Working files kept on this Mac only
+/.claude/
+/name-changes.md
