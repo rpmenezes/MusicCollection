@@ -11,6 +11,8 @@ button { background: none; border: 0; cursor: pointer; text-align: left; }
 .nav-container { max-width: 1400px; margin: 0 auto; padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
 .nav-brand { display: flex; flex-direction: column; gap: .25rem; flex-shrink: 0; }
 .nav-brand h1 { font-size: 1.4rem; font-weight: 600; letter-spacing: .02em; }
+.home-link { width: max-content; font-size: .85rem; color: var(--grey); }
+.home-link:hover { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
 .nav-subtitle { font-size: .82rem; color: var(--green); padding-left: .6rem; border-left: 2px solid var(--green); }
 .nav-menu { display: flex; gap: 2.5rem; }
 .nav-link { position: relative; padding: .5rem 0; font-size: .9rem; font-weight: 300; letter-spacing: .02em; white-space: nowrap; transition: color .2s ease; }
