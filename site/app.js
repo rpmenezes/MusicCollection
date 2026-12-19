@@ -206,9 +206,13 @@ function stats() {
   };
   const genres = tally(it => new Set(it.genre || [])).sort(most);
   const compilation = /^ (various( artists)?|varios( artistas)?) $/;
+  const named = tally(it => new Set(it.artists)).filter(([a]) => !compilation.test(norm(a))).sort(most);
+  // "Pat Metheny Group" is already counted under "Pat Metheny", so only the shorter name is listed.
+  const keys = named.map(([a]) => [a, nameKey(a)]).filter(([, k]) => k.trim().includes(' ')).sort((a, b) => a[1].length - b[1].length);
+  const mainName = a => { const k = nameKey(a); return keys.find(([, short]) => k.includes(short))?.[0] ?? a; };
   // An artist's count uses the same rule as the link, so band names and duos are included.
-  const artists = tally(it => new Set(it.artists)).filter(([a]) => !compilation.test(norm(a))).sort(most).slice(0, 100)
-    .map(([a]) => [a, list.filter(byArtist(a)).length]).sort(most).slice(0, 20);
+  const artists = [...new Set(named.slice(0, 100).map(([a]) => mainName(a)))]
+    .map(a => [a, list.filter(byArtist(a)).length]).sort(most).slice(0, 20);
   const more = genres.length > 20 ? el('button', { type: 'button', className: 'more-genres',
     textContent: state.allGenres ? 'Show fewer genres' : `Show all ${genres.length} genres`,
     onclick: () => { state.allGenres = !state.allGenres; redraw(); document.querySelector('.more-genres').focus(); } }) : null;
