@@ -26,18 +26,27 @@
       <input id="q" type="search" placeholder="Album, artist or song" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="filters">
         <label>Genre <select id="genre"><option value="">All</option></select></label>
+        <label>Decade <select id="decade"><option value="">All</option></select></label>
         <label><input type="checkbox" id="signed"> Signed only</label>
-        <label class="sort-mobile">Sort <select id="sort"></select></label>
+        <span class="sort"><label>Sort <select id="sort"></select></label><button type="button" id="dir"></button></span>
+        <div class="views" role="group" aria-label="View">
+          <button type="button" data-view="list">List</button>
+          <button type="button" data-view="grid">Grid</button>
+          <button type="button" data-view="stats">Statistics</button>
+        </div>
       </div>
     </div>
   </search>
 
   <section class="inner results">
+    <p id="active" hidden></p>
     <p id="count" role="status"></p>
     <table id="table">
       <thead><tr id="head"></tr></thead>
       <tbody id="rows"></tbody>
     </table>
+    <div id="grid" hidden></div>
+    <div id="stats" hidden></div>
     <div id="more" aria-hidden="true"></div>
   </section>
 </main>

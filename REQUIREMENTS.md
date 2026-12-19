@@ -79,9 +79,10 @@ More fields can be added later without changing existing items.
 - Follows the style of rpmenezes.github.io.
 - A list with columns: cover, number, type, artists, title, year.
 - Sorted by type, then number, by default. **(proposed)** Click a column heading to sort by it.
-- **(proposed)** Filter by type, genre and signed.
+- Filter by type, genre, decade, artist and signed.
 - **(proposed)** Click an item to see its full details and tracks.
-- Other views, such as a grid of covers, may come later.
+- Switch between a list, a grid of covers and statistics.
+- Clicking an artist, or a genre, decade, type or artist in the statistics, shows the matching items.
 
 ## Open questions
 
